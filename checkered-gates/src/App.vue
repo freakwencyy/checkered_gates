@@ -1,47 +1,68 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+import { createGate, simulateCircuit } from '@/utils/logicEngine'
+
+// Create two switches and an AND gate
+const switchA = createGate('INPUT', 0, 0)
+const switchB = createGate('INPUT', 0, 2)
+const andGate = createGate('AND', 3, 1)
+
+// Turn both switches ON
+switchA.output!.value = true
+switchB.output!.value = true
+
+// Connect them with wires
+const wires = [
+  {
+    id: 'w1',
+    fromGateId: switchA.id,
+    fromPinId: switchA.output!.id,
+    toGateId: andGate.id,
+    toPinId: andGate.inputs[0]!.id,
+  },
+  {
+    id: 'w2',
+    fromGateId: switchB.id,
+    fromPinId: switchB.output!.id,
+    toGateId: andGate.id,
+    toPinId: andGate.inputs[1]!.id,
+  },
+]
+
+simulateCircuit([switchA, switchB, andGate], wires)
+console.log('AND Gate Output:', andGate.output?.value) // Should print: true
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+  <p>check yo logs</p>
+</template>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
 
-  <main>
-    <TheWelcome />
-  </main>
+
+
+
+<!-- <script setup lang="ts">
+// 1. LOGIC (TypeScript)
+import { ref } from 'vue'
+
+// 'ref' makes a variable reactive: when it changes, the HTML updates automatically
+const isActive = ref(false)
+
+function toggleSwitch() {
+  isActive.value = !isActive.value
+}
+</script>
+
+<template>
+  <button @click="toggleSwitch">
+    Input State: {{ isActive ? '1 (ON)' : '0 (OFF)' }}
+  </button>
 </template>
 
 <style scoped>
-header {
-  line-height: 1.5;
+/* 3. STYLING (CSS) - 'scoped' means these styles ONLY apply to this component */
+button {
+  padding: 10px 16px;
+  font-family: monospace;
+  cursor: pointer;
 }
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>
+</style> -->
